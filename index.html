@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>打地鼠遊戲 (Whack-a-Mole)</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4ade80">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🐹 打地鼠挑戰 🐹</h1>
+        </header>
+
+        <!-- 上面五個洞 (Five holes on top) -->
+        <div class="board">
+            <div class="hole" id="hole-1">
+                <div class="mole"></div>
+                <div class="dirt-front"></div>
+            </div>
+            <div class="hole" id="hole-2">
+                <div class="mole"></div>
+                <div class="dirt-front"></div>
+            </div>
+            <div class="hole" id="hole-3">
+                <div class="mole"></div>
+                <div class="dirt-front"></div>
+            </div>
+            <div class="hole" id="hole-4">
+                <div class="mole"></div>
+                <div class="dirt-front"></div>
+            </div>
+            <div class="hole" id="hole-5">
+                <div class="mole"></div>
+                <div class="dirt-front"></div>
+            </div>
+        </div>
+
+        <!-- 然後四個欄位 (Then four fields) -->
+        <div class="stats-container">
+            <div class="stat-box" id="box-score">
+                <span class="label">分數</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <div class="stat-box" id="box-time">
+                <span class="label">剩餘時間</span>
+                <span class="value" id="time">30</span>
+            </div>
+            <div class="stat-box" id="box-high-score">
+                <span class="label">最高分</span>
+                <span class="value" id="high-score">0</span>
+            </div>
+            <div class="stat-box" id="box-combo">
+                <span class="label">連擊</span>
+                <span class="value" id="combo">0</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn">開始遊戲</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker 註冊成功!', reg))
+                    .catch(err => console.log('Service Worker 註冊失敗:', err));
+            });
+        }
+    </script>
+</body>
+</html>
